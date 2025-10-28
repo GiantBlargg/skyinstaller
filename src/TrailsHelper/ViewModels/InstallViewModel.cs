@@ -198,7 +198,7 @@ namespace TrailsHelper.ViewModels
                 this.Status = "Extracting voice data...";
                 await client.ExtractToVoiceFolder(voiceArchive, cancel);
 
-                if (this.IsSteam && Steam.IsSteamOS)
+                if (this.IsSteam && RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
                 {
                     this.Status = "Setting Proton Launch Arguments...";
                     await client.WriteSteamArgsOnLinux();
